@@ -7,7 +7,9 @@
 - caméra : 
 - vibreur : 
 - drapeaux : rouges / jaunes 
-- replay : 
+- replay :
+    + Nom de course
+    + Date de course
 
 
 
