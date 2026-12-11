@@ -1,18 +1,3 @@
-"""Logique du chronométrage et du nombre de tours, SANS ROS.
-
-Ce fichier ne dépend pas de ROS : on peut le tester avec un simple
-`python -m pytest` sur n'importe quel PC (Windows compris).
-Le nœud ROS 2 (noeud_chronometrage.py) et l'outil CSV (analyse_csv.py)
-l'utilisent tous les deux.
-
-Principe :
-  - on convertit chaque position GPS (latitude, longitude) en mètres ;
-  - la ligne de départ est un segment entre deux points A et B ;
-  - entre deux positions successives, le trike parcourt un petit segment ;
-  - si ce segment coupe la ligne de départ -> le trike a passé la ligne ;
-  - 1er passage = départ, passages suivants = un tour de plus.
-"""
-
 import math
 
 RAYON_TERRE = 6_371_000  # mètres
@@ -164,12 +149,13 @@ class CompteurTours:
         self.passages.append((t_passage, suspect))
 
         if len(self.passages) == 1:
-            return {"type": "depart", "temps_passage": t_passage, "suspect": suspect}
+            return {"type": "depart", "temps_passage": t_passage, "temps_total": 0.0, "suspect": suspect}
 
         temps_tour = t_passage - self.passages[-2][0]
+        temps_total = t_passage - self.passages[0][0]
         self.temps_tours.append(temps_tour)
         return {"type": "tour", "numero": len(self.temps_tours), "temps_tour": temps_tour,
-                "temps_passage": t_passage, "suspect": suspect}
+                "temps_passage": t_passage, "temps_total": temps_total, "suspect": suspect}
 
     def resultat(self):
         """Résumé de la session (pour l'affichage ou l'API web)."""

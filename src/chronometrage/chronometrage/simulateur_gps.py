@@ -1,12 +1,3 @@
-"""Nœud ROS 2 « simulateur_gps » : un faux GPS pour tester la chaîne sans le trike.
-
-Publie sur /fix (sensor_msgs/NavSatFix), comme nmea_navsat_driver, les positions
-d'un trike qui tourne sur une piste ovale autour de la ligne de départ du fichier
-de configuration. Utile pour l'API web et l'interface : on voit des tours défiler.
-
-    ros2 run chronometrage simulateur_gps
-"""
-
 import math
 
 import rclpy
