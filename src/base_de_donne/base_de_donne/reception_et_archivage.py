@@ -5,13 +5,14 @@ import rclpy
 from rclpy.node import Node
 from std_msgs.msg import String
 
-
+#juste pour enlever les carateres que ros 2 ne supporte pas
 def sanitize_name(name: str) -> str:
     """Nettoie une chaîne pour qu'elle soit utilisable comme nom de dossier/fichier."""
     cleaned = re.sub(r'[^\w\- àâäéèêëîïôöùûüçÀÂÄÉÈÊËÎÏÔÖÙÛÜÇ]', '_', name.strip())
     return cleaned.replace(' ', '_') or 'course_sans_nom'
 
 
+#je cree une classe qui est un noeud
 class MinimalSubscriber(Node):
 
     def __init__(self, base_archive_dir='/home/foucault/Documents/peps-trike-digital-twin/archives'):
@@ -24,11 +25,11 @@ class MinimalSubscriber(Node):
         self.run_topic = 'nom_de_course'
 
         # Topics de données à archiver chacun dans son propre fichier
-        self.data_topics = ['topic', 'fix', 'vel']
+        self.data_topics = ['topic', 'fix', 'vel','lap']
 
         self.subscriptions_list = []
 
-        # Abonnement au topic du nom de course
+        # Abonnement au topic du nom de course qui permettra de lancer le scripte de creation de dossier
         self.subscriptions_list.append(
             self.create_subscription(
                 String,
@@ -38,7 +39,7 @@ class MinimalSubscriber(Node):
             )
         )
 
-        # Abonnements aux topics de données
+        # Abonnements aux topics de données (vel lap et tout....)
         for t in self.data_topics:
             self.subscriptions_list.append(
                 self.create_subscription(
@@ -48,13 +49,15 @@ class MinimalSubscriber(Node):
                     10
                 )
             )
-
+        #juste pour afficher dans le terminal que le noeud est pret a recevoir un nom de course
         self.get_logger().info(
             f"Prêt. En attente d'un nom de course sur '{self.run_topic}'..."
         )
 
+    # fonction qui est appelee quand on recoit un message sur le topic du nom de course
+    #fonction qui sert a creer le dossier de la course et les fichiers pour chaque topic de donnees
     def run_name_callback(self, msg: String):
-        raw_name = msg.data.strip()
+        raw_name = msg.data.strip()# on recupere le nom de la course et on enleve les espaces avant et apres
         if not raw_name:
             return
 
