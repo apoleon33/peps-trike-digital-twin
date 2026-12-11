@@ -1,15 +1,3 @@
-"""Nœud ROS 2 « chronometrage » : nombre de tours et temps au tour.
-
-Entrée  : /fix   (sensor_msgs/NavSatFix), publié par le driver nmea_navsat_driver
-          ou rejoué depuis un enregistrement avec `ros2 bag play`.
-Sortie  : /lap   (interfaces/msg/Lap)
-            - au départ : time = 0.0, count = 0
-            - à chaque tour terminé : time = durée du tour (s), count = nombre de tours
-
-Tout le calcul est dans logique.py : ce fichier ne fait que brancher
-ce calcul sur les topics ROS 2.
-"""
-
 import rclpy
 from interfaces.msg import Lap
 from rclpy.node import Node
@@ -73,11 +61,13 @@ class NoeudChronometrage(Node):
         if evenement['type'] == 'depart':
             tour.time = 0.0
             tour.count = 0
+            tour.total= 0.0
             self.get_logger().info('Départ détecté')
         else:
             tour.time = float(evenement['temps_tour'])
             tour.count = evenement['numero']
-            self.get_logger().info(f"Tour {tour.count} : {tour.time:.2f} s")
+            tour.total = float(evenement['temps_total'])
+            self.get_logger().info(f"Tour {tour.count} : {tour.time:.2f} s (total {tour.total:.2f} s)")
         if evenement['suspect']:
             self.get_logger().warn('Passage pendant une coupure GPS : temps peu fiable')
         self.publication.publish(tour)

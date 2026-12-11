@@ -1,15 +1,3 @@
-"""Outil hors ROS : compte les tours dans un fichier CSV et trace le trajet.
-
-Utile pour travailler sur un PC sans ROS (Windows), avec des données exportées
-d'un enregistrement (voir outils/bag_vers_csv.py).
-
-    python -m chronometrage.analyse_csv                      # données simulées
-    python -m chronometrage.analyse_csv donnees.csv          # un vrai fichier
-    python -m chronometrage.analyse_csv donnees.csv --ligne 50.63276 3.04978 50.63290 3.04996
-
-Format du CSV : colonnes temps,latitude,longitude (+ status facultatif, -1 = pas de signal).
-"""
-
 import argparse
 import csv
 import math
@@ -59,7 +47,7 @@ def main():
         if ev["type"] == "depart":
             print(f"Départ à t = {ev['temps_passage'] - t0:.2f} s{alerte}")
         else:
-            print(f"Tour {ev['numero']} : {ev['temps_tour']:.2f} s{alerte}")
+            print(f"Tour {ev['numero']} : {ev['temps_tour']:.2f}  s : {ev['temps_total']:.2f} s{alerte}")
 
     r = compteur.resultat()
     print(f"\n{r['points_utilises']} positions utilisées, {r['points_sans_fix']} sans signal GPS, "
