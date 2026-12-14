@@ -24,6 +24,7 @@ setup(
     },
     entry_points={
         'console_scripts': [
+            'reception_et_archivage = base_de_donne.reception_et_archivage:main',
         ],
     },
 )
