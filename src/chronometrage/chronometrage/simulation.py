@@ -1,9 +1,3 @@
-"""Fausses données GPS pour tester sans le trike, SANS ROS.
-
-Un trike roule sur une piste ovale (2 lignes droites + 2 demi-cercles).
-La ligne de départ est au milieu de la ligne droite du bas, en (0, 0).
-"""
-
 import math
 import random
 
